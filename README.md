@@ -38,9 +38,9 @@ Acesse no navegador: **http://127.0.0.1:8000**
 
 ## Checklist de Entregas da Avaliação
 
-- [ ] Criar repositório a partir deste template e montar quadro Kanban.
+- [x] Criar repositório a partir deste template e montar quadro Kanban.
 
-- [ ] Preencher a seção Documentação da Evolução abaixo (2 Requisitos Funcionais, 1 Regra de Negócio e DER).
+- [x] Preencher a seção Documentação da Evolução abaixo (2 Requisitos Funcionais, 1 Regra de Negócio e DER).
 
 - [ ] Criar Model, Migration e Controller para Adocao com relacionamento 1:N (Pet -> Adocao).
 
@@ -50,23 +50,31 @@ Acesse no navegador: **http://127.0.0.1:8000**
 
 Documentação da Evolução (Preencher durante a prova)
 1. Requisitos Funcionais (RF)
-RF01: (Descreva aqui o primeiro requisito funcional)
+RF01: O sistema deve registrar a solicitação de adoção com validação por maior idade.
 
-RF02: (Descreva aqui o segundo requisito funcional)
+RF02: O sistema deve mostrar a contagem de solicitações na listagem por pet.
 
 2. Regra de Negócio (RN)
-RN01: (Descreva aqui a regra de negócio implementada)
+RN01: Só devem ser registradas solicitações em que o solicitante tem idade igual ou superior a 18.
 
 3. Diagrama Entidade-Relacionamento (DER)
 (Atualize o diagrama abaixo incluindo a entidade ADOCAO e seu relacionamento com PET)
 
 ```
 erDiagram
+    PET ||--o { Adocao:recebe
     PET {
         int id PK
         string nome
         string especie
         int idade_meses
         boolean disponivel
+    }
+    ADOCAO {
+        int id PK
+        int pet_id FK
+        int adotante_idade 
+        string adotante_nome
+    }
     }
 ```
