@@ -19,6 +19,21 @@
             </button>
         </form>
 
+        <form action="{{ route('adocao.store') }}"  method="POST" class="grid grid-cols-3 gap-3 mb-6">
+            @csrf
+            <input type="text" name="adotante_nome" placeholder="Nome do solicitante" required class="border p-2 rounded">
+            <input type="number" name="adotante_idade" placeholder="Idade do solicitante" required class="border p-2 rounded">
+            <select name="pet_id" placeholder="Animal desejado" required class="border p-2 rounded">
+                @foreach($pets as $pet)
+                <option value="{{ $pet->id }}">{{ $pet->nome }}</option>
+                @endforeach
+            </select>
+            
+            <button type="submit" class="col-span-3 bg-indigo-600 text-white py-2 rounded font-semibold">
+                Cadastrar Solicitação de Adoção
+            </button>
+        </form>
+
         <table class="w-full border-collapse border">
             <thead>
                 <tr class="bg-gray-200">
@@ -26,6 +41,7 @@
                     <th class="border p-2 text-left">Espécie</th>
                     <th class="border p-2 text-center">Idade (meses)</th>
                     <th class="border p-2 text-center">Status</th>
+                    <th class="border p-2 text-center">Total de solicitações</th>
                 </tr>
             </thead>
             <tbody>
@@ -35,6 +51,7 @@
                     <td class="border p-2">{{ $pet->especie }}</td>
                     <td class="border p-2 text-center">{{ $pet->idade_meses }}</td>
                     <td class="border p-2 text-center">{{ $pet->disponivel ? 'Disponível' : 'Indisponível' }}</td>
+                    <td class="border p-2 text-center"></td>
                 </tr>
                 @endforeach
             </tbody>

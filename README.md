@@ -42,7 +42,7 @@ Acesse no navegador: **http://127.0.0.1:8000**
 
 - [x] Preencher a seção Documentação da Evolução abaixo (2 Requisitos Funcionais, 1 Regra de Negócio e DER).
 
-- [ ] Criar Model, Migration e Controller para Adocao com relacionamento 1:N (Pet -> Adocao).
+- [x] Criar Model, Migration e Controller para Adocao com relacionamento 1:N (Pet -> Adocao).
 
 - [ ] Implementar registro de solicitações de adoção com validação (adotante_idade >= 18), bloqueio para pets indisponíveis e contagem de solicitações na listagem.
 

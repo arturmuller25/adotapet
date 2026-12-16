@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Adocao extends Model
 {
-    protected $fillable = ['adotante_idade', 'adotante_nome'];
+    protected $fillable = ['adotante_idade', 'adotante_nome', 'pet_id'];
     public function Pet(): HasMany {
         return $this->hasMany(Pet::class);
     }
